@@ -12,13 +12,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 10b6289b71b71e942a2499ed4eb71c02, type: 3}
   m_Name: Minigame
   m_EditorClassIdentifier: 
-  sceneName: 0-Scene
-  gameTime: 0
-  instruction: Press
-  title: Example Minigame
-  creditsText: 'Example Example - Design
+  sceneName: 6-hamborger_1
+  gameTime: 15000
+  instruction: Fetch!
+  title: Food Fetch
+  creditsText: '@acxiel - Art
 
-    Blah Blah - Programming
+    @le_banane - Programming/Music
 
-    <link=https://discord.gg/rREcZd72Az><color=#8888ff><u>EGaDS!</u></color></link>'
+    @risekuri
+    - Music
+
+    @yuno_d. - Art
+
+    @yeahimnotrichardfeynman - Art'
   minigameScreenshot: {fileID: 0}

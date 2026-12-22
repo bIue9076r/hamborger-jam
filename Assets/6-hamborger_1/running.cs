@@ -7,11 +7,12 @@ using TMPro;
 
 namespace Hamborger_Running {
 	public class running : MonoBehaviour {
-		public TextMeshProUGUI DifficultyText;
-		public TextMeshProUGUI UIText;
-		public AnimationCurve SpacePressesNeeded;
-		public string winText;
 		public Canvas parent;
+		public Sprite[] status;
+
+		public Sprite[] map_icons;
+		public Sprite[] status_icons;
+		private int icon_offset = 0;
 
 		public AudioClip loopSound;
 		public AudioClip winSound;
@@ -36,9 +37,11 @@ namespace Hamborger_Running {
 		private Image[] IScreen;
 		private Image Floor;
 		private Image Ceiling;
+		private Image Status;
+		private Image Food;
 		private TextMeshProUGUI newUitext;
 
-		private Image IB, I1, I2, I3;
+		private Image I1, I2, I3;
 		private bool DB = true;
 		private bool D1 = true;
 		private bool D2 = true;
@@ -139,13 +142,11 @@ namespace Hamborger_Running {
 			if(newi){
 				GameObject newImageObject1 = new GameObject("floor");
 				newImageObject1.transform.SetParent(parent.transform, false);
-				Image newImage1 = newImageObject1.AddComponent<Image>();
-				Floor = newImage1;
+				Floor = newImageObject1.AddComponent<Image>();
 
 				GameObject newImageObject2 = new GameObject("ceiling");
 				newImageObject2.transform.SetParent(parent.transform, false);
-				Image newImage2 = newImageObject2.AddComponent<Image>();
-				Ceiling = newImage2;
+				Ceiling = newImageObject2.AddComponent<Image>();
 			}
 
 			// Draw Floor and Ceiling
@@ -175,8 +176,7 @@ namespace Hamborger_Running {
 				if(newi){
 					GameObject newImageObject = new GameObject("bar");
 					newImageObject.transform.SetParent(parent.transform, false);
-					Image newImage = newImageObject.AddComponent<Image>();
-					IScreen[i] = newImage;
+					IScreen[i] = newImageObject.AddComponent<Image>();
 				}
 
 				if(n.valid){
@@ -196,44 +196,48 @@ namespace Hamborger_Running {
 				Rayhit m = rayCastItem(player,t);
 				if(!newi){
 					if(m.valid){
-						float z = m.distance/40f;
-						float sx = (225f)*(1f-z) + (sizex)*(z);
+						float z = m.distance/50f;
+						float sx = (255f)*(1f-z) + (sizex)*(z);
 
 						// Hide Items
-						if(m.distance > 5f){
+						if(m.distance > 0.0f){
 							if(m.item == bowl){
 								if(!bowlDrawn){
 									bowlDrawn = true;
-									m.item.img.color = new Color(0f, 1f - z, 0f);
+									// m.item.img.color = new Color(0f, 1f - z, 0f);
+									m.item.img.sprite = map_icons[5*icon_offset + 0];
 									m.item.img.rectTransform.sizeDelta = new Vector2(sx, sx);
-									m.item.img.transform.position = new Vector3((i * sizex) + (sizex/2f),(sizey/2f),0);
+									m.item.img.transform.position = new Vector3((i * sizex) + (sizex/2f),(sizey/3f),0);
 								}
 							}
 
 							if(m.item == ingredient_1){
 								if(!I1Drawn){
 									I1Drawn = true;
-									m.item.img.color = new Color(1f - z, 0f, 1f - z);
+									// m.item.img.color = new Color(1f - z, 0f, 1f - z);
+									m.item.img.sprite = map_icons[5*icon_offset + 1];
 									m.item.img.rectTransform.sizeDelta = new Vector2(sx, sx);
-									m.item.img.transform.position = new Vector3((i * sizex) + (sizex/2f),(sizey/2f),0);
+									m.item.img.transform.position = new Vector3((i * sizex) + (sizex/2f),(sizey/3f),0);
 								}
 							}
 
 							if(m.item == ingredient_2){
 								if(!I2Drawn){
 									I2Drawn = true;
-									m.item.img.color = new Color(0f, 0f, 1f - z);
+									// m.item.img.color = new Color(0f, 0f, 1f - z);
+									m.item.img.sprite = map_icons[5*icon_offset + 2];
 									m.item.img.rectTransform.sizeDelta = new Vector2(sx, sx);
-									m.item.img.transform.position = new Vector3((i * sizex) + (sizex/2f),(sizey/2f),0);
+									m.item.img.transform.position = new Vector3((i * sizex) + (sizex/2f),(sizey/3f),0);
 								}
 							}
 
 							if(m.item == ingredient_3){
 								if(!I3Drawn){
 									I3Drawn = true;
-									m.item.img.color = new Color(0f, 1f - z, 1f - z);
+									// m.item.img.color = new Color(0f, 1f - z, 1f - z);
+									m.item.img.sprite = map_icons[5*icon_offset + 3];
 									m.item.img.rectTransform.sizeDelta = new Vector2(sx, sx);
-									m.item.img.transform.position = new Vector3((i * sizex) + (sizex/2f),(sizey/2f),0);
+									m.item.img.transform.position = new Vector3((i * sizex) + (sizex/2f),(sizey/3f),0);
 								}
 							}
 						}else{
@@ -260,6 +264,35 @@ namespace Hamborger_Running {
 					}
 				}
 			}
+		}
+
+		private void ScaleUI(){
+			Status.rectTransform.sizeDelta = new Vector2(Screen.width, 75f);
+			Status.transform.position = new Vector3((Screen.width/2f),Screen.height - 35.5f,0);
+			Status.sprite = status[player_status];
+
+			newUitext.rectTransform.sizeDelta = new Vector2((Screen.width/2f), 75f);
+			newUitext.transform.position = new Vector3((9f*Screen.width/32f),Screen.height - 45f,0);
+
+		/*
+			if(!D1){
+				I1.rectTransform.sizeDelta = new Vector2(75f, 75f);
+				I1.transform.position = new Vector3((Screen.width/2f),Screen.height - 35.5f,0);
+				I1.sprite = status_icons[5*icon_offset + 1];
+			}
+
+			if(!D2){
+				I2.rectTransform.sizeDelta = new Vector2(75f, 75f);
+				I2.transform.position = new Vector3((Screen.width/2f),Screen.height - 35.5f,0);
+				I2.sprite = status_icons[5*icon_offset + 2];
+			}
+
+			if(!D3){
+				I3.rectTransform.sizeDelta = new Vector2(75f, 75f);
+				I3.transform.position = new Vector3((Screen.width/2f),Screen.height - 35.5f,0);
+				I3.sprite = status_icons[5*icon_offset + 3];
+			}
+		*/
 		}
 
 		private void LookPlayer(int direction){
@@ -304,9 +337,9 @@ namespace Hamborger_Running {
 			}
 
 			if(!D1 && !D2 && !D3){
-				// if(player.collide(bowl)){
+				if(player.collide(bowl)){
 					DB = false;
-				// }
+				}
 			}
 
 			player.x = x;
@@ -325,13 +358,13 @@ namespace Hamborger_Running {
 
 			// Set Up World, Player, and Items
 			map = new Map();
-			bowl = new Item(10f,5f,0f,5f,5f,5f);
+			bowl = new Item(5f,5f,0f,5f,5f,5f);
 			ingredient_1 = new Item(35f,10f,0f,5f,5f,2.5f);
 			ingredient_2 = new Item(35f,35f,0f,5f,5f,2.5f);
 			ingredient_3 = new Item(10f,35f,0f,5f,5f,2.5f);
 
-			player = new Item(10f,25f,0f,5f,5f,15f);
-			player.va = 30f*(0.0174532925199f);
+			player = new Item(15f,15f,0f,5f,5f,15f);
+			player.va = 90f*(0.0174532925199f);
 
 			// Create Screen Images
 			IScreen = new Image[rays];
@@ -340,23 +373,23 @@ namespace Hamborger_Running {
 			// Create Images for items
 			GameObject newImageObjectb = new GameObject("bowl");
 			newImageObjectb.transform.SetParent(parent.transform, false);
-			Image newImageb = newImageObjectb.AddComponent<Image>();
-			bowl.img = newImageb;
+			bowl.img = newImageObjectb.AddComponent<Image>();
+			bowl.img.sprite = map_icons[5*icon_offset + 0];
 
 			GameObject newImageObject1 = new GameObject("ing1");
 			newImageObject1.transform.SetParent(parent.transform, false);
-			Image newImage1 = newImageObject1.AddComponent<Image>();
-			ingredient_1.img = newImage1;
+			ingredient_1.img = newImageObject1.AddComponent<Image>();
+			ingredient_1.img.sprite = map_icons[5*icon_offset + 1];
 
 			GameObject newImageObject2 = new GameObject("ing2");
 			newImageObject2.transform.SetParent(parent.transform, false);
-			Image newImage2 = newImageObject2.AddComponent<Image>();
-			ingredient_2.img = newImage2;
+			ingredient_2.img = newImageObject2.AddComponent<Image>();
+			ingredient_2.img.sprite = map_icons[5*icon_offset + 2];
 
 			GameObject newImageObject3 = new GameObject("ing3");
 			newImageObject3.transform.SetParent(parent.transform, false);
-			Image newImage3 = newImageObject3.AddComponent<Image>();
-			ingredient_3.img = newImage3;
+			ingredient_3.img = newImageObject3.AddComponent<Image>();
+			ingredient_3.img.sprite = map_icons[5*icon_offset + 3];
 
 			bowl.img.rectTransform.sizeDelta = new Vector2(0, 0);
 			bowl.img.transform.position = new Vector3(-10,-10,0);
@@ -367,30 +400,72 @@ namespace Hamborger_Running {
 			ingredient_3.img.rectTransform.sizeDelta = new Vector2(0, 0);
 			ingredient_3.img.transform.position = new Vector3(-10,-10,0);
 
-			// Create Text Object
+			// Create Text Object and Status Bar
+			GameObject newImageObjects = new GameObject("statusbar");
+			newImageObjects.transform.SetParent(parent.transform, false);
+			Status = newImageObjects.AddComponent<Image>();
+
+			GameObject newImageObjectf = new GameObject("finalfood");
+			newImageObjectf.transform.SetParent(parent.transform, false);
+			Food = newImageObjectf.AddComponent<Image>();
+			Food.sprite = map_icons[5*icon_offset + 4];
+
+			Food.rectTransform.sizeDelta = new Vector2(0, 0);
+			Food.transform.position = new Vector3(-10,-10,0);
+
 			GameObject newUitextObj = new GameObject("text");
 			newUitextObj.transform.SetParent(parent.transform, false);
 			newUitext = newUitextObj.AddComponent<TextMeshProUGUI>();
-			newUitext.rectTransform.sizeDelta = new Vector2((Screen.width/2), 50f);
-			newUitext.transform.position = new Vector3((Screen.width/3),Screen.height - 35f,0);
+
+		/*
+			GameObject newImageObjects1 = new GameObject("statusbar_icon1");
+			newImageObjects1.transform.SetParent(parent.transform, false);
+			I1 = newImageObjects1.AddComponent<Image>();
+
+			GameObject newImageObjects2 = new GameObject("statusbar_icon2");
+			newImageObjects2.transform.SetParent(parent.transform, false);
+			I2 = newImageObjects2.AddComponent<Image>();
+
+			GameObject newImageObjects3 = new GameObject("statusbar_icon3");
+			newImageObjects3.transform.SetParent(parent.transform, false);
+			I3 = newImageObjects3.AddComponent<Image>();
+		*/
+			ScaleUI();
 			ScreenCast(false);
 		}
 
 		private void Update(){
+			ScaleUI();
+
+			bool idle = true;
 			if(Input.GetAxis("Horizontal") > 0){
 				LookPlayer(1);
+				// player_status = 2;
+				idle = false;
 			}else{
 				if(Input.GetAxis("Horizontal") < 0){
 					LookPlayer(-1);
+					// player_status = 3;
+					idle = false;
 				}
 			}
 
 			if(Input.GetAxis("Vertical") > 0){
 				MovePlayer(1);
+				idle = false;
 			}else{
 				if(Input.GetAxis("Vertical") < 0){
 					MovePlayer(-1);
+					idle = false;
 				}
+			}
+
+			if(idle){
+				player_status_t = player_status_t + Time.deltaTime;
+				player_status = 0;
+				// player_status = Mathf.Floor((player_status_t/2) % 2f);
+			}else{
+				player_status_t = 0;
 			}
 
 			string d1 = "";
@@ -409,9 +484,12 @@ namespace Hamborger_Running {
 				d3 = "3";
 			}
 
-			newUitext.text = $"Find Ingredients: {d1} {d2} {d3}\nTime: {((int)(timer*10))/10.0f}";
+			newUitext.text = $"Grab Ingredients: {d1} {d2} {d3}";
 
 			if(!DB){
+				Food.sprite = map_icons[5*icon_offset + 4];
+				Food.rectTransform.sizeDelta = new Vector2(255f, 255f);
+				Food.transform.position = new Vector3((Screen.width/2f),(Screen.height/2f),0);
 				AudioSource win = Managers.AudioManager.CreateAudioSource();
 				win.PlayOneShot(winSound);
 

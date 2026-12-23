@@ -486,11 +486,11 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 44cdc87530f2bcf4ba95972f01176047, type: 3}
   - {fileID: 21300000, guid: b27132c9ef1b1c247a38782ac4fc31ca, type: 3}
   map_icons:
-  - {fileID: 21300000, guid: c5a8324aff8dcb34fa12659e967e1280, type: 3}
-  - {fileID: 21300000, guid: a1cb49e8cbb91ec4f81b312fc693989c, type: 3}
-  - {fileID: 21300000, guid: e9af67d864d298e40b84c44cd7eea093, type: 3}
-  - {fileID: 21300000, guid: 0ed9583c76a7bfb4eb74133d96f69266, type: 3}
-  - {fileID: 21300000, guid: 0ec8402dc2e973b47949cac0934fb0af, type: 3}
+  - {fileID: 21300000, guid: ec3c4dc1e21946849acb693fc19686eb, type: 3}
+  - {fileID: 21300000, guid: c60867724fec27947a95a52a968a218b, type: 3}
+  - {fileID: 21300000, guid: 7b39ea239bb4d6c4f8d874ac6b9fd34b, type: 3}
+  - {fileID: 21300000, guid: bfe1d6d2eeb0b5940b83e37e8fb71f2e, type: 3}
+  - {fileID: 21300000, guid: 37bba6ae5ba25804684532fd8ca18271, type: 3}
   - {fileID: 21300000, guid: 31466006d88e52246871a5185024169c, type: 3}
   - {fileID: 21300000, guid: 7c46b91b01ff132478c0d00cac076c38, type: 3}
   - {fileID: 21300000, guid: b99a5e6789a01494098b77679e14c6a9, type: 3}

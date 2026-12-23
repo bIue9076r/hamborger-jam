@@ -11,10 +11,9 @@ namespace Hamborger_Running {
 		public Sprite[] status;
 
 		public Sprite[] map_icons;
-		public Sprite[] status_icons;
 		private int icon_offset = 0;
 
-		public AudioClip loopSound;
+		public AudioClip[] loopSounds;
 		public AudioClip winSound;
 		public AudioClip sfxSound;
 		private AudioSource sfx;
@@ -168,6 +167,11 @@ namespace Hamborger_Running {
 			bool I1Drawn = false;
 			bool I2Drawn = false;
 			bool I3Drawn = false;
+			int b_f = 0, b_l = -1;
+			int i1_f = 0, i1_l = -1;
+			int i2_f = 0, i2_l = -1;
+			int i3_f = 0, i3_l = -1;
+
 			for(int i = 0; i < rays; i++){
 				float t = (viewangle*0.0174532925199f)*((-1.0f)*(1 - ((float)i/rays)) + (1.0f)*(((float)i/rays))) + player.va;
 
@@ -194,72 +198,139 @@ namespace Hamborger_Running {
 
 				// Items
 				Rayhit m = rayCastItem(player,t);
-				if(!newi){
+				if(m.valid){
+					if(m.distance > 0.0f){
+						if(m.item == bowl){
+							if(!bowlDrawn){
+								bowlDrawn = true;
+								b_f = i;
+							}else{
+								b_l = i;
+							}
+						}
+
+						if(m.item == ingredient_1){
+							if(!I1Drawn){
+								I1Drawn = true;
+								i1_f = i;
+							}else{
+								i1_l = i;
+							}
+						}
+
+						if(m.item == ingredient_2){
+							if(!I2Drawn){
+								I2Drawn = true;
+								i2_f = i;
+							}else{
+								i2_l = i;
+							}
+						}
+
+						if(m.item == ingredient_3){
+							if(!I3Drawn){
+								I3Drawn = true;
+								i3_f = i;
+							}else{
+								i3_l = i;
+							}
+						}
+					}
+				}
+			}
+
+			// Draw Items
+			if(!newi){
+				bowl.img.rectTransform.sizeDelta = new Vector2(0, 0);
+				bowl.img.transform.position = new Vector3(-10,-10,0);
+				ingredient_1.img.rectTransform.sizeDelta = new Vector2(0, 0);
+				ingredient_1.img.transform.position = new Vector3(-10,-10,0);
+				ingredient_2.img.rectTransform.sizeDelta = new Vector2(0, 0);
+				ingredient_2.img.transform.position = new Vector3(-10,-10,0);
+				ingredient_3.img.rectTransform.sizeDelta = new Vector2(0, 0);
+				ingredient_3.img.transform.position = new Vector3(-10,-10,0);
+				
+				int i = 0;
+				if(b_l > b_f){
+					i = (b_l + b_f)/2;
+					float t = (viewangle*0.0174532925199f)*((-1.0f)*(1 - ((float)i/rays)) + (1.0f)*(((float)i/rays))) + player.va;
+					Rayhit m = rayCastItem(player,t);
 					if(m.valid){
 						float z = m.distance/50f;
 						float sx = (255f)*(1f-z) + (sizex)*(z);
 
-						// Hide Items
 						if(m.distance > 0.0f){
 							if(m.item == bowl){
-								if(!bowlDrawn){
-									bowlDrawn = true;
-									// m.item.img.color = new Color(0f, 1f - z, 0f);
-									m.item.img.sprite = map_icons[5*icon_offset + 0];
-									m.item.img.rectTransform.sizeDelta = new Vector2(sx, sx);
-									m.item.img.transform.position = new Vector3((i * sizex) + (sizex/2f),(sizey/3f),0);
-								}
-							}
-
-							if(m.item == ingredient_1){
-								if(!I1Drawn){
-									I1Drawn = true;
-									// m.item.img.color = new Color(1f - z, 0f, 1f - z);
-									m.item.img.sprite = map_icons[5*icon_offset + 1];
-									m.item.img.rectTransform.sizeDelta = new Vector2(sx, sx);
-									m.item.img.transform.position = new Vector3((i * sizex) + (sizex/2f),(sizey/3f),0);
-								}
-							}
-
-							if(m.item == ingredient_2){
-								if(!I2Drawn){
-									I2Drawn = true;
-									// m.item.img.color = new Color(0f, 0f, 1f - z);
-									m.item.img.sprite = map_icons[5*icon_offset + 2];
-									m.item.img.rectTransform.sizeDelta = new Vector2(sx, sx);
-									m.item.img.transform.position = new Vector3((i * sizex) + (sizex/2f),(sizey/3f),0);
-								}
-							}
-
-							if(m.item == ingredient_3){
-								if(!I3Drawn){
-									I3Drawn = true;
-									// m.item.img.color = new Color(0f, 1f - z, 1f - z);
-									m.item.img.sprite = map_icons[5*icon_offset + 3];
-									m.item.img.rectTransform.sizeDelta = new Vector2(sx, sx);
-									m.item.img.transform.position = new Vector3((i * sizex) + (sizex/2f),(sizey/3f),0);
-								}
+								m.item.img.sprite = map_icons[5*icon_offset + 0];
+								m.item.img.rectTransform.sizeDelta = new Vector2(sx, sx);
+								m.item.img.transform.position = new Vector3((i * sizex) + (sizex/2f),(sizey/3f),0);
 							}
 						}else{
 							m.item.img.rectTransform.sizeDelta = new Vector2(1, 1);
 							m.item.img.transform.position = new Vector3(-10,-10,0);
 						}
-					}else{
-						if(!bowlDrawn){
-							bowl.img.rectTransform.sizeDelta = new Vector2(0, 0);
-							bowl.img.transform.position = new Vector3(-10,-10,0);
+					}
+				}
+
+				if(i1_l > i1_f){
+					i = (i1_l + i1_f)/2;
+					float t = (viewangle*0.0174532925199f)*((-1.0f)*(1 - ((float)i/rays)) + (1.0f)*(((float)i/rays))) + player.va;
+					Rayhit m = rayCastItem(player,t);
+					if(m.valid){
+						float z = m.distance/50f;
+						float sx = (255f)*(1f-z) + (sizex)*(z);
+
+						if(m.distance > 0.0f){
+							if(m.item == ingredient_1){
+								m.item.img.sprite = map_icons[5*icon_offset + 1];
+								m.item.img.rectTransform.sizeDelta = new Vector2(sx, sx);
+								m.item.img.transform.position = new Vector3((i * sizex) + (sizex/2f),(sizey/3f),0);
+							}
+						}else{
+							m.item.img.rectTransform.sizeDelta = new Vector2(1, 1);
+							m.item.img.transform.position = new Vector3(-10,-10,0);
 						}
-						if(!I1Drawn){
-							ingredient_1.img.rectTransform.sizeDelta = new Vector2(0, 0);
-							ingredient_1.img.transform.position = new Vector3(-10,-10,0);
+					}
+				}
+
+				if(i2_l > i2_f){
+					i = (i2_l + i2_f)/2;
+					float t = (viewangle*0.0174532925199f)*((-1.0f)*(1 - ((float)i/rays)) + (1.0f)*(((float)i/rays))) + player.va;
+					Rayhit m = rayCastItem(player,t);
+					if(m.valid){
+						float z = m.distance/50f;
+						float sx = (255f)*(1f-z) + (sizex)*(z);
+
+						if(m.distance > 0.0f){
+							if(m.item == ingredient_2){
+								m.item.img.sprite = map_icons[5*icon_offset + 2];
+								m.item.img.rectTransform.sizeDelta = new Vector2(sx, sx);
+								m.item.img.transform.position = new Vector3((i * sizex) + (sizex/2f),(sizey/3f),0);
+							}
+						}else{
+							m.item.img.rectTransform.sizeDelta = new Vector2(1, 1);
+							m.item.img.transform.position = new Vector3(-10,-10,0);
 						}
-						if(!I2Drawn){
-							ingredient_2.img.rectTransform.sizeDelta = new Vector2(0, 0);
-							ingredient_2.img.transform.position = new Vector3(-10,-10,0);
-						}
-						if(!I3Drawn){
-							ingredient_3.img.rectTransform.sizeDelta = new Vector2(0, 0);
-							ingredient_3.img.transform.position = new Vector3(-10,-10,0);
+					}
+				}
+
+				if(i3_l > i3_f){
+					i = (i3_l + i3_f)/2;
+					float t = (viewangle*0.0174532925199f)*((-1.0f)*(1 - ((float)i/rays)) + (1.0f)*(((float)i/rays))) + player.va;
+					Rayhit m = rayCastItem(player,t);
+					if(m.valid){
+						float z = m.distance/50f;
+						float sx = (255f)*(1f-z) + (sizex)*(z);
+
+						if(m.distance > 0.0f){
+							if(m.item == ingredient_3){
+								m.item.img.sprite = map_icons[5*icon_offset + 3];
+								m.item.img.rectTransform.sizeDelta = new Vector2(sx, sx);
+								m.item.img.transform.position = new Vector3((i * sizex) + (sizex/2f),(sizey/3f),0);
+							}
+						}else{
+							m.item.img.rectTransform.sizeDelta = new Vector2(1, 1);
+							m.item.img.transform.position = new Vector3(-10,-10,0);
 						}
 					}
 				}
@@ -272,27 +343,25 @@ namespace Hamborger_Running {
 			Status.sprite = status[player_status];
 
 			newUitext.rectTransform.sizeDelta = new Vector2((Screen.width/2f), 75f);
-			newUitext.transform.position = new Vector3((9f*Screen.width/32f),Screen.height - 45f,0);
+			newUitext.transform.position = new Vector3((9f*Screen.width/32f),Screen.height - 50f,0);
 
-		/*
 			if(!D1){
-				I1.rectTransform.sizeDelta = new Vector2(75f, 75f);
+				I1.rectTransform.sizeDelta = new Vector2(50f, 50f);
 				I1.transform.position = new Vector3((Screen.width/2f),Screen.height - 35.5f,0);
-				I1.sprite = status_icons[5*icon_offset + 1];
+				I1.sprite = map_icons[5*icon_offset + 1];
 			}
 
 			if(!D2){
-				I2.rectTransform.sizeDelta = new Vector2(75f, 75f);
-				I2.transform.position = new Vector3((Screen.width/2f),Screen.height - 35.5f,0);
-				I2.sprite = status_icons[5*icon_offset + 2];
+				I2.rectTransform.sizeDelta = new Vector2(50f, 50f);
+				I2.transform.position = new Vector3((Screen.width/2f) + 50f*((1f + 0.25f) + 0.25f),Screen.height - 35.5f,0);
+				I2.sprite = map_icons[5*icon_offset + 2];
 			}
 
 			if(!D3){
-				I3.rectTransform.sizeDelta = new Vector2(75f, 75f);
-				I3.transform.position = new Vector3((Screen.width/2f),Screen.height - 35.5f,0);
-				I3.sprite = status_icons[5*icon_offset + 3];
+				I3.rectTransform.sizeDelta = new Vector2(50f, 50f);
+				I3.transform.position = new Vector3((Screen.width/2f) + 50f*(2f*(1f + 0.25f) + 0.25f),Screen.height - 35.5f,0);
+				I3.sprite = map_icons[5*icon_offset + 3];
 			}
-		*/
 		}
 
 		private void LookPlayer(int direction){
@@ -348,10 +417,13 @@ namespace Hamborger_Running {
 		}
 
 		private void Start(){
+			// Set Icons/Song
+			icon_offset = UnityEngine.Random.Range(0,3);
+
 			// Play Song
 			AudioSource loop = Managers.AudioManager.CreateAudioSource();
-			loop.loop = true;
-			loop.clip = loopSound;
+			loop.loop = false;
+			loop.clip = loopSounds[icon_offset];
 			loop.Play();
 
 			sfx = Managers.AudioManager.CreateAudioSource();
@@ -417,19 +489,27 @@ namespace Hamborger_Running {
 			newUitextObj.transform.SetParent(parent.transform, false);
 			newUitext = newUitextObj.AddComponent<TextMeshProUGUI>();
 
-		/*
 			GameObject newImageObjects1 = new GameObject("statusbar_icon1");
 			newImageObjects1.transform.SetParent(parent.transform, false);
 			I1 = newImageObjects1.AddComponent<Image>();
+			I1.sprite = map_icons[5*icon_offset + 1];
+			I1.rectTransform.sizeDelta = new Vector2(0, 0);
+			I1.transform.position = new Vector3(-10,-10,0);
 
 			GameObject newImageObjects2 = new GameObject("statusbar_icon2");
 			newImageObjects2.transform.SetParent(parent.transform, false);
 			I2 = newImageObjects2.AddComponent<Image>();
+			I2.sprite = map_icons[5*icon_offset + 2];
+			I2.rectTransform.sizeDelta = new Vector2(0, 0);
+			I2.transform.position = new Vector3(-10,-10,0);
 
 			GameObject newImageObjects3 = new GameObject("statusbar_icon3");
 			newImageObjects3.transform.SetParent(parent.transform, false);
 			I3 = newImageObjects3.AddComponent<Image>();
-		*/
+			I3.sprite = map_icons[5*icon_offset + 3];
+			I3.rectTransform.sizeDelta = new Vector2(0, 0);
+			I3.transform.position = new Vector3(-10,-10,0);
+
 			ScaleUI();
 			ScreenCast(false);
 		}
@@ -440,12 +520,12 @@ namespace Hamborger_Running {
 			bool idle = true;
 			if(Input.GetAxis("Horizontal") > 0){
 				LookPlayer(1);
-				// player_status = 2;
+				player_status = 3;
 				idle = false;
 			}else{
 				if(Input.GetAxis("Horizontal") < 0){
 					LookPlayer(-1);
-					// player_status = 3;
+					player_status = 2;
 					idle = false;
 				}
 			}
@@ -463,7 +543,7 @@ namespace Hamborger_Running {
 			if(idle){
 				player_status_t = player_status_t + Time.deltaTime;
 				player_status = 0;
-				// player_status = Mathf.Floor((player_status_t/2) % 2f);
+				player_status = (int)Mathf.Floor((player_status_t*1.5f) % 2f);
 			}else{
 				player_status_t = 0;
 			}
@@ -487,6 +567,9 @@ namespace Hamborger_Running {
 			newUitext.text = $"Grab Ingredients: {d1} {d2} {d3}";
 
 			if(!DB){
+				bowl.img.rectTransform.sizeDelta = new Vector2(0, 0);
+				bowl.img.transform.position = new Vector3(-10,-10,0);
+
 				Food.sprite = map_icons[5*icon_offset + 4];
 				Food.rectTransform.sizeDelta = new Vector2(255f, 255f);
 				Food.transform.position = new Vector3((Screen.width/2f),(Screen.height/2f),0);

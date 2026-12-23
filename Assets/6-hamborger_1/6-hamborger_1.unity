@@ -481,15 +481,30 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Hamborger_Running.running
   parent: {fileID: 872429675}
   status:
-  - {fileID: -4816649925311421593, guid: 6472ff30c03d4514ea803b1bea612212, type: 3}
+  - {fileID: 21300000, guid: 6472ff30c03d4514ea803b1bea612212, type: 3}
+  - {fileID: 21300000, guid: fbaad9fd4c337c949ac5c7632d58ca1c, type: 3}
+  - {fileID: 21300000, guid: 44cdc87530f2bcf4ba95972f01176047, type: 3}
+  - {fileID: 21300000, guid: b27132c9ef1b1c247a38782ac4fc31ca, type: 3}
   map_icons:
   - {fileID: 21300000, guid: c5a8324aff8dcb34fa12659e967e1280, type: 3}
   - {fileID: 21300000, guid: a1cb49e8cbb91ec4f81b312fc693989c, type: 3}
   - {fileID: 21300000, guid: e9af67d864d298e40b84c44cd7eea093, type: 3}
   - {fileID: 21300000, guid: 0ed9583c76a7bfb4eb74133d96f69266, type: 3}
   - {fileID: 21300000, guid: 0ec8402dc2e973b47949cac0934fb0af, type: 3}
-  status_icons: []
-  loopSound: {fileID: 8300000, guid: 1af3ab88b5b740742bad906e7666921c, type: 3}
+  - {fileID: 21300000, guid: 31466006d88e52246871a5185024169c, type: 3}
+  - {fileID: 21300000, guid: 7c46b91b01ff132478c0d00cac076c38, type: 3}
+  - {fileID: 21300000, guid: b99a5e6789a01494098b77679e14c6a9, type: 3}
+  - {fileID: 21300000, guid: f2e91452133827742a1632e088f79d9c, type: 3}
+  - {fileID: 21300000, guid: b6c2afe652b23004495015acfc5f250a, type: 3}
+  - {fileID: 21300000, guid: 6b3d7edb458c31f4cb8381438e3920d3, type: 3}
+  - {fileID: 21300000, guid: e0d184ab02f05c04e9b12b8af8a6a4fa, type: 3}
+  - {fileID: 21300000, guid: 729925cb257cb83409eb67e727a8397f, type: 3}
+  - {fileID: 21300000, guid: b59ad830a0b0db74582f76b8b36c1618, type: 3}
+  - {fileID: 21300000, guid: e5178e6e453cd5e4bad5c54470a21334, type: 3}
+  loopSounds:
+  - {fileID: 8300000, guid: d1c2e9f4aec15ef4c916389cd930327b, type: 3}
+  - {fileID: 8300000, guid: 6ac8f505e6e488e4d945035003819806, type: 3}
+  - {fileID: 8300000, guid: 1eafec882dee9374bbe5bf0b518c2bcb, type: 3}
   winSound: {fileID: 8300000, guid: 2902be9c27c7c24458f7b7c52c714ef6, type: 3}
   sfxSound: {fileID: 8300000, guid: fd41332ac5d596b4f9017d66653db457, type: 3}
 --- !u!4 &1666289897

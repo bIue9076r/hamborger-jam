@@ -30,6 +30,7 @@ namespace Hamborger_Running {
 		private float turnspeed = 1.5f;
 		private int player_status = 0; // default
 		private float player_status_t = 0.0f;
+		private float player_status_t2 = 0.0f;
 		private int rays = 100;
 		private float viewangle = 15f;
 
@@ -524,31 +525,30 @@ namespace Hamborger_Running {
 			bool idle = true;
 			if(Input.GetAxis("Horizontal") > 0){
 				LookPlayer(1);
-				player_status = 3;
+				player_status = (int)(Mathf.Min(1,player_status_t2*15f)*2 + 5);
 				idle = false;
 			}else{
 				if(Input.GetAxis("Horizontal") < 0){
 					LookPlayer(-1);
-					player_status = 2;
+					player_status = (int)(Mathf.Min(1,player_status_t2*15f)*2 + 2);
 					idle = false;
 				}
 			}
 
 			if(Input.GetAxis("Vertical") > 0){
 				MovePlayer(1);
-				idle = false;
 			}else{
 				if(Input.GetAxis("Vertical") < 0){
 					MovePlayer(-1);
-					idle = false;
 				}
 			}
 
 			if(idle){
+				player_status_t2 = 0;
 				player_status_t = player_status_t + Time.deltaTime;
-				player_status = 0;
 				player_status = (int)Mathf.Floor((player_status_t*1.5f) % 2f);
 			}else{
+				player_status_t2 = player_status_t2 + Time.deltaTime;
 				player_status_t = 0;
 			}
 

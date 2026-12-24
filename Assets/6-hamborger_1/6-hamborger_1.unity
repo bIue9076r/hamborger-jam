@@ -481,10 +481,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Hamborger_Running.running
   parent: {fileID: 872429675}
   status:
-  - {fileID: 21300000, guid: 6472ff30c03d4514ea803b1bea612212, type: 3}
-  - {fileID: 21300000, guid: fbaad9fd4c337c949ac5c7632d58ca1c, type: 3}
-  - {fileID: 21300000, guid: 44cdc87530f2bcf4ba95972f01176047, type: 3}
-  - {fileID: 21300000, guid: b27132c9ef1b1c247a38782ac4fc31ca, type: 3}
+  - {fileID: 21300000, guid: 98f91103dda35de4c9e79cc798661728, type: 3}
+  - {fileID: 21300000, guid: 2f0c11b35a1e59e4ea4bde5498f73f12, type: 3}
+  - {fileID: 21300000, guid: 546fe32a5ede46e4f8c5bd0f4904471c, type: 3}
+  - {fileID: 21300000, guid: d15ac32a0773ef941bef7a4b5c7f4669, type: 3}
+  - {fileID: 21300000, guid: 89963860b66e06140a904e4a95adb304, type: 3}
+  - {fileID: 21300000, guid: 1b0d6814c502f2c46b3e99e23155015c, type: 3}
+  - {fileID: 21300000, guid: 15a5ebc2ee7ba7143a50a7e08dcab505, type: 3}
+  - {fileID: 21300000, guid: b8c27dae26951164f88cbdc797285e5c, type: 3}
   map_icons:
   - {fileID: 21300000, guid: ec3c4dc1e21946849acb693fc19686eb, type: 3}
   - {fileID: 21300000, guid: c60867724fec27947a95a52a968a218b, type: 3}
